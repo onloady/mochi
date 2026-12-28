@@ -1,0 +1,1174 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name="color-scheme" content="only light"><meta name="theme-color" content="#e3f2fa"><meta name=viewport content="width=device-width,initial-scale=1"><title>찹쌀떡 만들기</title>
+<style>
+:root{color-scheme:light;color-scheme:only light}body,button,input,dialog{color-scheme:only light}
+
+*{box-sizing:border-box}body{margin:0;background:#ffedd4;color:#57372e;font:700 15px/1.5 system-ui,sans-serif;padding:10px;text-align:center}article{max-width:660px;margin:auto;background:#fffaf0;border:3px solid;border-radius:24px;overflow:hidden;box-shadow:0 6px #b48360}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}header{background:#df5740;color:white;padding:13px 16px;font-size:clamp(18px,4vw,25px);letter-spacing:-1px;font-weight:950}#points{color:#693626;background:#fff0bc;border-radius:40px;font-size:15px;padding:6px 12px;letter-spacing:0}aside{height:20px;background:repeating-linear-gradient(90deg,#fff2d1 0 33px,#df5740 33px 66px);border-bottom:3px solid}
+.shop{background:linear-gradient(#bae2db 70%,#9cc598 70%);display:flex;justify-content:center;align-items:center;gap:12px;height:126px;overflow:hidden;border-bottom:10px solid #b87347}.shop svg{width:115px;align-self:end;animation:bob 2s infinite}#talk{font-size:14px;background:#fffdf5;border:2px solid;padding:10px;border-radius:16px;margin-right:6px}b{color:#c84a32}main{padding:16px}h2{margin:4px 0;letter-spacing:-1px}p{margin:6px 0 13px;font-size:14px}button{font:inherit;font-weight:800;cursor:pointer;border:2px solid #805338;border-radius:13px;background:#fffef6;color:inherit;box-shadow:0 4px #bd9468;padding:10px;touch-action:manipulation}button:active{transform:translateY(3px);box-shadow:none}button:disabled{opacity:.42;cursor:default}.red{background:#e85f42;color:white;padding:11px 22px}.selected{background:#def1bc;border-color:#678a42;box-shadow:0 4px #85a85b}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.grid button{padding:9px 0;font-size:14px}.grid span,.choices span{display:block;font-size:35px}.fixed{background:#f7ead1!important;box-shadow:none;opacity:1!important}.plate{background:#fffef7;border:3px solid #845b43;border-radius:50%;box-shadow:0 6px #c7b4a4,inset 0 0 0 6px #d9ebe0;width:min(300px,98%);margin:10px auto 20px;font-size:33px;padding:10px;color:#d1b899}.choices{display:flex;gap:10px;justify-content:center;margin:20px 0}.choices button{flex:1;max-width:190px}.tag{display:inline-block;background:#ffe4a1;border-radius:20px;font-size:13px;padding:5px 14px}.card{margin:15px auto;padding:14px;background:#fff0cf;border:2px dashed #d6af83;border-radius:15px;max-width:440px}.row{padding:8px 0;border-bottom:1px dashed #d5b896;font-size:14px}.row:last-child{border:none}footer{padding:10px 16px;border-top:2px dashed #e0cbac;color:#896045;font-size:12px}footer button{box-shadow:none;border:none;background:none;padding:4px}.board{background:repeating-linear-gradient(#f2c588 0 30px,#e6b47a 30px 32px);border:3px solid #ab7049;border-radius:24px;padding:16px 4px;margin:12px auto;max-width:420px}.mochi{display:block;margin:auto;width:180px;max-width:100%}.board button{border-radius:50%;width:43px;padding:8px 0;margin:3px}.track{position:relative;height:33px;border:3px solid;border-radius:12px;margin:16px auto;background:linear-gradient(90deg,#97ccde 30%,#ffd05f 30% 42%,#8abe53 42% 62%,#ffd05f 62% 75%,#e77454 75%)}#pin{position:absolute;background:#4b2e23;width:8px;top:-8px;bottom:-8px;border:2px solid white;transform:translateX(-50%);border-radius:6px}#timer{padding:10px 16px 0}progress{width:100%;accent-color:#77a749}strong{font-size:28px;color:#cf4930}.pot{font-size:75px;animation:bob .65s infinite}@keyframes bob{50%{transform:translateY(-4px)}}@media(max-width:450px){body{padding:4px}main{padding:11px}.grid{gap:7px}.grid button{font-size:12px}.shop svg{width:95px}.shop{height:108px;gap:5px}#talk{font-size:12px}.row{font-size:12px}header{padding:10px}#points{font-size:13px}.choices button{padding:10px 2px}}
+.slots,.winners{display:flex;justify-content:center;gap:6px;margin:12px 0;flex-wrap:wrap}.slots>*{font-size:13px;padding:6px;background:#f7ead1;border-radius:10px}.slots button{background:#e1efbf;box-shadow:none}.chem small,.winners small{display:block;font-weight:500;font-size:12px}.chem small{color:#795742}.chem button{padding:7px 1px}.clear{border:none;box-shadow:none;background:none;text-decoration:underline;font-size:13px}details{margin:10px auto;padding:9px;background:#f7ead1;border-radius:12px;font-size:14px;max-width:480px}summary{cursor:pointer}.row{flex-wrap:wrap}.row b{text-align:right}.winners button{padding:8px 14px}.chem{margin:10px auto 15px}@media(max-width:490px){.chem{grid-template-columns:repeat(3,1fr)}.chem button{font-size:14px}.chem small{font-size:11px}.slots>*{font-size:12px}.shop{height:94px}h2{font-size:19px}p{font-size:13px;margin:4px 0}} .scores{display:flex;gap:6px;justify-content:center;margin:14px 0 10px}.match{flex:1;background:#f8ead1;border:2px solid transparent;border-radius:13px;padding:6px 0}.win{border-color:#668d41;background:#e1efbf}.chem{grid-template-columns:repeat(3,1fr)}.chem small{word-break:keep-all}.winners button{padding:9px}.shop{min-height:115px}#talk{word-break:keep-all}.card small{color:#625036}@media(max-width:400px){.shop svg{width:78px}.chem small{font-size:10px}.match{font-size:13px}}.fruit button{padding:6px 1px;font-size:14px;overflow-wrap:anywhere}.fruit small{font-size:11px}.fruit{gap:7px}.fruit .selected{outline:2px solid #678a42;outline-offset:-3px}details .row b{flex:1;min-width:155px;word-break:keep-all}@media(max-width:415px){.fruit button{font-size:12px;letter-spacing:-.4px}.fruit small{font-size:10px}.fruit{gap:6px}} .modes{display:grid;gap:14px;max-width:420px;margin:15px auto 22px}.modes button{font-size:19px;padding:16px 8px}.modes small{display:block;font-size:13px;font-weight:600;margin-top:5px}.guided{background:#ffdfa0}.blind{background:#cdebe1}.chem button{min-height:46px}.chem+.scores:empty{display:none}.card b{flex:1;min-width:150px;word-break:keep-all}.red:disabled{opacity:1;background:#ebddc8;color:#725844}.guide{background:#fff0d3;border-radius:14px;text-align:left;padding:12px 16px;max-width:460px;margin:14px auto}.guide p{margin:6px 0}
+.open .shop{min-height:0;height:78px}.open .shop svg{width:78px}.open #talk{font-size:13px;padding:5px 9px}.open main{padding:8px 14px}.open #timer{padding-top:2px}.open .row{padding:3px 0}.open aside{height:12px}
+.stoves,.tray{display:grid;gap:10px}.stoves{grid-template-columns:1fr 1fr;background:#915a3f;border-radius:18px;padding:10px 10px 14px}
+.stove{position:relative;padding:7px 2px 5px;background:#ffe6b5;box-shadow:0 4px #583527;min-width:0}.num{position:absolute;top:5px;left:6px;border-radius:50%;background:#6b412f;color:white;font-size:12px;width:21px;line-height:21px}
+.rail{height:10px;background:#c69864;border-radius:7px;width:85%;margin:13px auto 5px;position:relative}.heating .rail,.perfect .rail,.late .rail{background:linear-gradient(90deg,#87bede 75%,#50a551 75% 80%,#efac25 80%)}
+.rail i{display:none;position:absolute;width:6px;height:16px;top:-3px;border:1px solid white;background:#4f3025;border-radius:4px;transform:translateX(-50%)}.heating i,.perfect i,.late i{display:block}
+.perfect{background:#ccf5b0;border-color:#428247}.late{background:#ffda61}.burnt{background:#e9987e}.tray{grid-template-columns:repeat(3,1fr);margin:10px 0}.tray button{padding:5px 0;font-size:14px}.tray span{display:block;font-size:26px}.tray [aria-pressed=true]{background:#ffe59a;outline:3px solid #da5135;outline-offset:-3px}.keys{font-size:12px;margin:10px 0 0}.caption{font-size:14px}.open button{touch-action:manipulation}
+@media(max-height:740px){.open aside,.open .keys{display:none}.open header{padding:4px 10px}.open .shop{height:59px}.open .shop svg{width:60px}.open .basket>div{height:44px}.open .tray span{font-size:20px}.open .stoves{gap:7px}.open .tray{margin:7px 0}.open .basket svg{max-height:44px}}
+.foodart{display:inline-block;width:29px;height:29px;vertical-align:middle;line-height:0}.foodart svg,.plating svg,.mat svg{width:100%;height:100%;pointer-events:none}.tray .foodart{margin:auto;width:42px;height:42px}.choices .foodart{width:60px;height:60px;margin:auto}.plating{width:118px;margin:auto;line-height:0}.mat{height:clamp(85px,16vh,146px);display:grid;place-items:center;overflow:hidden}.mat svg{height:clamp(85px,16vh,146px);max-width:100%}.stove{background:repeating-linear-gradient(0deg,#ebbe83 0 26px,#e5b579 26px 28px);padding:5px;overflow:hidden}.stove .caption{background:#fff9e9;border-radius:12px;margin:4px auto 0;width:94%}.stove .rail{margin:6px auto}.stove.perfect{background:#c9e9a9}.stove.late{background:#ffda80}.stove.burnt{background:#f6a38f}.heating .mat svg{animation:rounding 1.2s ease-in-out infinite alternate}.perfect .mat svg,.late .mat svg{animation:rolling .85s ease-in-out infinite alternate}.late .mat svg{animation-duration:.38s}
+@keyframes rounding{from{transform:rotate(-8deg) scale(.94)}to{transform:rotate(8deg) scale(.98)}}@keyframes rolling{from{transform:translateX(-10%) rotate(-40deg)}to{transform:translateX(10%) rotate(40deg)}}
+@media(max-height:740px){.mat,.mat svg{height:clamp(66px,13vh,96px)}.tray .foodart{height:30px;width:30px}}@media(prefers-reduced-motion:reduce){.mat svg{animation:none!important}}
+.clocklet{position:absolute;right:4px;top:4px;z-index:1;padding:2px 6px;border-radius:10px;background:#195b78;color:white;font-size:13px;font-variant-numeric:tabular-nums}.wet{height:100%;border-radius:8px;background:#248aba}.drying .rail{background:#f9edcf}.urgent .wet,.urgent .clocklet,.ruined .clocklet{background:#b63422}.urgent,.ruined{border-color:#b63422}.urgent .caption{color:#a62c1c}.ruined{background:#cfaa89}.num{z-index:1}.mat{pointer-events:none}.chef{height:100%;max-width:34%;object-fit:contain;flex-shrink:0}.shop{background:#d5edf7;gap:12px;padding:4px 10px 0;border-bottom:3px solid #664531}.options,.switcher{display:flex;align-items:center;justify-content:center}.options{gap:10px;font-size:13px;margin-bottom:10px;flex-wrap:wrap}.switcher{background:#e8eff3;border-radius:24px;padding:3px}.switcher button{background:none;box-shadow:none;border:none;border-radius:20px;padding:6px 11px;color:#456173;font-size:13px}.switcher button[aria-pressed=true]{background:#236891;color:white}#timer #points{padding:3px 9px;font-size:14px}#timer .row{flex-wrap:nowrap}.shop #talk{min-width:0;max-width:65%}@media(max-width:380px){.switcher button{padding:6px 8px}.options{gap:5px}.shop{gap:6px}.open #talk{font-size:11px}} body.cover{background:#e1f2fb;color:#233e57}
+.cover article{border-color:#233e57;box-shadow:0 6px #83b9d4;background:#fffbef}
+.cover .shop{height:clamp(225px,39vh,345px);min-height:0;position:relative;padding:0;isolation:isolate;border:0;background:linear-gradient(#94d6fa,#e2f7ff)}
+.cover .shop:before{content:'';position:absolute;inset:0 0 auto;height:39px;background:radial-gradient(ellipse 24px 18px at 24px 21px,#459bcf 97%,transparent 100%) 0 0/96px 39px,radial-gradient(ellipse 24px 18px at 72px 21px,#fffdf0 97%,transparent 100%) 0 0/96px 39px, repeating-linear-gradient(90deg,#459bcf 0 48px,#fffdf0 48px 96px) 0 0/100% 22px no-repeat;filter:drop-shadow(0 2px #285277);z-index:3}
+.cover .chef{position:absolute;bottom:-7%;max-width:72%;height:91%;width:auto;image-rendering:pixelated;z-index:2;animation:bob 3s ease-in-out infinite}
+.cover .shop #talk{position:absolute;inset:0;max-width:none;margin:0;padding:0;background:transparent;border:0}
+.cover .shop #talk svg{width:100%;height:100%;animation:none}
+.cover main{padding:0 0 16px}
+.countercloth{position:relative;height:clamp(58px,10vh,82px);background-color:#fffaf0;background-image:linear-gradient(90deg,#66b0e245 50%,transparent 50%),linear-gradient(#66b0e245 50%,transparent 50%);background-size:28px 28px;border-block:2px solid #416581}
+.countercloth svg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);height:168%;width:95%;overflow:visible}
+.intro{max-width:400px;margin:auto;padding:14px 14px 0}
+.intro h2{font-size:clamp(18px,4.8vw,23px);margin:0 0 4px}
+.intro p{margin:0 auto 14px;font-size:14px;font-weight:600;word-break:keep-all}
+.hintbar{display:flex;gap:9px}
+.hintbar button,.launch{flex:1;border:2px solid #254a66;background:#fff;color:#244965;box-shadow:0 3px #94b3c5}
+.hintbar button[aria-pressed=true]{background:#c6edff;box-shadow:0 3px #2e6990}
+.hintbar button[aria-pressed=true]:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#186899}
+.intro #modeInfo{font-size:13px;margin:12px 0;color:#43637b;min-height:20px}
+.launch{width:100%;font-size:21px;padding:12px;color:white;background:#277cb4;box-shadow:0 5px #174969;border-radius:16px}
+.cover footer{color:#416581;border-color:#bdd9e9}
+.cover #home,.open #home{display:none}
+@media(max-height:650px){.cover .shop{height:190px}.cover .chef{height:87%}.intro{padding-top:9px}.intro p{margin-bottom:8px}.cover footer{padding-block:4px}}
+@media(prefers-reduced-motion:reduce){.cover .chef{animation:none}}
+.grid.chem.fruit button:last-child{grid-column:1/-1}@media(max-width:520px){
+body{padding:5px;padding-bottom:max(5px,env(safe-area-inset-bottom))}article{max-width:100%}.chem button{overflow-wrap:anywhere}
+body:not(.open):not(.cover) .shop{height:88px;min-height:0}.stove,.tray button{touch-action:manipulation;-webkit-touch-callout:none}.open .keys{display:none}.open .tray{margin:7px 0}.open .mat,.open .mat svg{height:clamp(60px,15svh,134px)}
+}
+
+
+@media (pointer:coarse),(max-width:600px){
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.open .keys{display:none}.open .tray button{min-height:53px;user-select:none;-webkit-user-select:none}
+.open .shop{height:clamp(52px,10svh,80px)}.open .shop #talk{font-size:12px;line-height:1.25;padding:4px 6px}
+.open .stove .caption{font-size:clamp(11px,3.2vw,14px);line-height:1.6}
+.open main{padding:4px 7px}.open .mat,.open .mat svg{height:clamp(54px,calc((100svh - 380px)/2),144px)}
+.open .tray{margin:8px 0}.open .tray button{padding:3px 0}.open .tray .foodart{height:32px;width:32px}
+.open .stoves{gap:8px;padding:7px 7px 11px}.open footer{padding:3px 14px}
+.open .clocklet{font-size:11px}.open #timer{padding:2px 9px 0}.open #timer .row{padding:2px 0}
+.chem button{min-height:50px}.switcher button{min-height:38px}.intro{padding-top:10px}
+}
+@media (orientation:landscape) and (max-height:500px){
+.open .shop,.open footer,.open .keys{display:none}.open main{display:grid;grid-template-columns:3fr 1fr;gap:8px;padding:4px}.open .tray{grid-template-columns:1fr;margin:0 0 6px}.open .mat,.open .mat svg{height:clamp(38px,calc((100svh - 210px)/2),106px)}.open .tray span{height:28px;width:28px}.open .stove{padding:2px}.open .stoves{padding:4px 4px 9px}.open #timer{padding:0 7px}.open #timer .row{padding:0}.open .caption{font-size:12px}
+}
+#gradeLine{font-size:13px;color:#285571;line-height:1.5;font-variant-numeric:tabular-nums}#gradeLine b{color:#15577f}.gradeBadge{display:inline-block;background:#235d83;color:white;padding:5px 21px;border-radius:25px;font-size:19px;margin:4px auto 8px}.grades{width:100%;max-width:410px;margin:8px auto 16px;border-collapse:collapse;font-size:14px}.grades td,.grades th{padding:6px 10px;border-bottom:1px solid #e1cfab}.grades td{text-align:right}.grades .current{color:#154964;background:#cdeeff}.grades caption{font-weight:800;margin-bottom:6px}.grades th{white-space:nowrap}@media(max-height:570px){.open .mat,.open .mat svg{height:clamp(34px,calc((100svh - 252px)/2),96px)}#gradeLine{font-size:11px}}body.cover{background:#e3f2fa;display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:12px}
+.cover article{width:min(100%,660px);background:transparent;border:0;box-shadow:none;border-radius:0}
+.cover .shop{display:none}
+.cover main{padding:0 0 10px}
+.certificate{width:100%;aspect-ratio:1570/1080;max-height:58vh;max-height:58svh;display:block;height:auto;object-fit:contain;margin:auto}
+.cover .intro{padding:18px 4px 0}.cover .launch{background:#8fc4de;color:#10252e;border-color:#19282d;box-shadow:0 4px #19282d}
+.cover .hintbar button[aria-pressed=true]{background:#d7ecb9;border-color:#253729;box-shadow:0 3px #516449}
+.cover .hintbar button[aria-pressed=true]:before{background:#476e2a}
+.cover footer{border:0;padding:6px 10px;max-width:398px;margin:auto}
+@media(orientation:landscape) and (max-height:520px){.cover main{display:flex;align-items:center;gap:15px}.certificate{width:52%;max-height:77vh}.cover .intro{flex:1;padding-top:0}.cover .hintbar button{font-size:13px;padding-inline:3px}.cover footer{padding:0 6px}}
+.award{width:100%;max-width:440px;height:auto;max-height:47vh;object-fit:contain;display:block;margin:0 auto 12px}.marks{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:430px;margin:12px auto;text-align:center}.marks div{background:#efe4d3;padding:6px 1px;border-radius:10px;font-size:13px}.marks b,.marks small{display:block}.marks b{color:#4b3429;font-size:18px}.marks div:first-child{background:#ccedb8}.marks div:nth-child(2){background:#d0ebf6}.marks div:nth-child(3){background:#ffe6aa}.marks small{font-size:12px;font-weight:500}.shop .chef{align-self:flex-end;object-position:center bottom;max-width:39%;width:auto;height:100%}.shop #talk{flex-shrink:1;min-width:0}@media(max-width:440px){.shop{gap:5px;padding-inline:4px}.shop #talk{font-size:12px;margin-right:2px;padding:5px;line-height:1.35}}.exam .shop,.exam footer{display:none}
+.exam article{overflow:visible;background:#fffefa}
+.exam main{padding:0;text-align:left}
+.examtop{position:sticky;top:0;z-index:6;background:#e5f2ff;border-radius:19px 19px 0 0;padding:12px;border-bottom:2px solid #1b4d69;box-shadow:0 3px 8px #18304c12}
+.examtop>div,.examtop nav{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.examtop time{font-size:21px;font-variant-numeric:tabular-nums}
+.examtop b{color:#164365}.examtop nav button{margin-top:6px;flex:1;padding:7px 2px;border:1px solid #719ab2;font-size:14px;box-shadow:none;background:white;color:#17445b}
+.subject{scroll-margin-top:124px;padding:16px clamp(10px,3vw,26px) 0;color:#233541}
+.subject h2{background:#edf4f6;border-left:5px solid #3283ae;padding:8px 12px;font-size:19px;margin:6px 0 18px}
+.subject fieldset{border:0;margin:0 0 22px;padding:0 0 16px;border-bottom:1px solid #c4d3da;min-width:0}
+.subject legend{font-size:16px;line-height:1.65;margin-bottom:8px;word-break:keep-all;overflow-wrap:anywhere}
+.subject label{display:block;cursor:pointer;position:relative}
+.subject input{position:absolute;opacity:0}
+.subject label span{display:block;padding:10px 9px;border:1px solid transparent;border-radius:9px;font-weight:500;overflow-wrap:anywhere}
+.subject input:checked+span{background:#d8ecff;border-color:#2784bc;color:#143f61;font-weight:800}
+.subject input:focus-visible+span{outline:2px solid #2271a5}
+.turnin{text-align:center;padding:0 10px 24px}.review section{padding:14px 4px 4px;text-align:left;border-bottom:1px solid #d5b896;overflow-wrap:anywhere}
+.examtop .send{padding:8px 11px;background:#bc442c;color:white;box-shadow:none;border:0;font-size:14px}.askBox{position:fixed;inset:0;z-index:500;display:grid;place-items:center;background:#10273c88;padding:12px;text-align:center}.askBox section{max-width:360px;padding:22px 14px;background:#fffaf0;border-radius:16px;border:2px solid #64483c}.askBox button{margin:4px;padding:10px 12px}.askBox p{font-size:16px}@media(max-width:480px){.examtop>div>b{display:none}.examtop{padding:8px}.examtop .send{min-height:40px}}.awardBox{position:relative;width:min(100%,490px,69vh);margin:0 auto}.awardBox .award{max-width:none;max-height:none;margin:0;width:100%;height:auto}.awardQR{position:absolute;left:68.79%;top:60.65%;width:18.28%;padding:0;background:white;box-shadow:none;border:none;border-radius:0;line-height:0}.awardQR img,#qrLarge img{display:block;width:100%;image-rendering:pixelated}.qrcaption{font-size:12px;color:#69533d}#qrLarge{width:min(92vw,390px);border:2px solid #294459;border-radius:18px;background:white;color:#233e57;text-align:center}#qrLarge::backdrop{background:#172c40a8}#qrLarge button{min-width:120px}</style>
+<article><div class=shop><img class=chef alt="종을 든 안내 기사" src="knight.png"><div id=talk></div></div>
+<div id=timer hidden><div class=row><span> <b id=sec>60</b>초</span><span id=points>0점</span><span id=count></span></div><progress id=bar max=60 value=60></progress><div id="gradeLine"></div></div>
+<main id=main><noscript>게임을 실행하려면 파일을 저장한 뒤 자바스크립트가 지원되는 브라우저로 열어 주세요.</noscript></main><footer><span>ENG</span><button id=home onclick="cover()">첫 화면</button><button id=sound onclick="audioOn=!audioOn;this.textContent=audioOn?' 소리 켜짐':' 소리 꺼짐';tone()"> 소리 켜짐</button></footer></article>
+<script>
+const $=id=>document.getElementById(id),food=['팥','요거트 크림','귤','복숭아','망고'],pts=n=>n+'점';
+let a=[],mode='',score=0,n=0,bad=0,end=0,frame,ctx,audioOn=true;
+function tone(f=590){if(!audioOn)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=f;g.gain.setValueAtTime(.07,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);o.start();o.stop(ctx.currentTime+.13)}catch{}}
+function draw(t,m){$('talk').innerHTML=t;$('main').innerHTML=m}
+function btn(t,fn,cl=''){return '<button class="'+cl+'" onclick="'+fn+'">'+t+'</button>'}
+const skin='<rect x="14" y="15" width="92" height="92" rx="6" fill="#ebc6aa" stroke="#93604a" stroke-width="2.5"/><rect x="14" y="11" width="92" height="92" rx="6" fill="#fff9ed" stroke="#93604a" stroke-width="2.5"/><path d="M20 91V19H95" stroke="white" stroke-width="5" fill="none"/>';
+const filling=[
+'<path fill="#843845" stroke="#592532" stroke-width="3" d="M27 63Q23 47 36 42Q39 28 55 30Q72 22 82 36Q99 43 92 61Q96 78 77 84Q63 94 49 85Q29 86 27 63Z"/>'+[[40,52],[60,40],[77,47],[82,65],[43,70],[60,76],[60,56]].map(([x,y])=>'<g transform="translate('+x+' '+y+') rotate(-28)"><ellipse rx="9" ry="6" fill="#a94d54" stroke="#642636" stroke-width="2"/><path d="M-5 -2Q0 -5 3 -3" fill="none" stroke="#eb9390" stroke-width="2"/></g>').join(''),
+'<path d="M27 63Q25 46 39 43Q38 34 55 32Q67 27 60 21Q84 24 83 42Q98 48 92 65Q95 85 64 88Q22 89 27 63Z" fill="#ffe4a5" stroke="#aa733b" stroke-width="2.7"/><path d="M35 47Q72 55 75 33M30 60Q74 73 86 47M32 72Q57 89 87 63" stroke="#fffef5" stroke-width="10" stroke-linecap="round" fill="none"/>',
+'<g transform="rotate(-25 60 55)"><path d="M32 42H88A28 28 0 0 1 32 42Z" fill="#ff941b" stroke="#bb5019" stroke-width="3"/><path d="M36 44H84M60 44L41 57M60 44L54 66M60 44L69 65M60 44L81 55" stroke="#ffe0a2" stroke-width="2.6"/></g>',
+'<path d="M35 55Q29 26 60 35Q87 24 86 51Q86 68 59 77Q40 70 35 55" fill="#ffad91" stroke="#c35c48" stroke-width="3"/><path d="M60 36Q77 50 59 71" fill="none" stroke="#e58166" stroke-width="3"/><path d="M41 48Q42 39 51 40" fill="none" stroke="#ffedde" stroke-width="5" stroke-linecap="round"/>',
+'<g stroke="#bd7014" stroke-width="2.5" stroke-linejoin="round"><path d="M36 42L64 31L85 43V68L56 78L36 66Z" fill="#ffae18"/><path d="M36 42L64 31L85 43L56 54Z" fill="#ffe260"/><path d="M56 54L85 43V68L56 78Z" fill="#ed9112"/></g>'];
+function picture(content,box='0 0 120 120'){return '<svg aria-hidden="true" viewBox="'+box+'">'+content+'</svg>'}
+const icon=filling.map((x,i)=>'<span class="foodart">'+picture(x,i<2?'15 13 90 90':'26 20 68 68')+'</span>');
+function layers(step){
+ let content=step?skin:'<rect x="14" y="14" width="92" height="92" rx="7" fill="none" stroke="#b48655" stroke-width="3" stroke-dasharray="6 5"/><path d="M43 60H77M60 43V77" stroke="#b48655" stroke-width="5"/>';
+ if(step>=2)content+=filling[a[0]||0];
+ if(step>=3)content+=filling[a[1]||2];
+ if(step===4)content+='<path d="M15 12L46 42L15 83ZM105 12L74 42L105 83ZM15 103L60 70L105 103ZM15 12L60 37L105 12Z" fill="#fffaf0" stroke="#b3876c" stroke-width="2"/>';
+ if(step>=5)content='<ellipse cx="60" cy="94" rx="41" ry="10" fill="#7a46382b"/><circle cx="60" cy="58" r="42" fill="#f4d7c3" stroke="#855a45" stroke-width="3"/><circle cx="58" cy="54" r="39" fill="#fffaf0"/><path d="M32 50Q36 32 54 30" stroke="white" stroke-width="8" stroke-linecap="round" fill="none"/>'+(step===6?'<path d="M26 47Q60 69 95 47M32 77Q60 45 87 76" stroke="#d0a783" stroke-width="3" fill="none"/>':'');
+ if(step===7)content=skin+'<path d="M60 12L46 40L69 57L48 81L60 104" fill="none" stroke="#995b42" stroke-width="7"/>'+filling[a[0]]+filling[a[1]];
+ return picture(content)
+}
+const chem=['단백질','전분','유당','사포닌','유지방','사과산','헤스페리딘','소르비톨','망기페린','나리루틴','퀸산','갈산','노빌레틴','γ-데칼락톤','갈로탄닌'],
+hint=['팥과 우유에 있어요','걸쭉한 식감','우유 속 당','콩류에서 발견돼요','크림의 고소한 맛','산뜻한 신맛','감귤류 성분','은은한 단맛','식물 성분','과즙 속 성분','신맛을 내는 산','식물 속 산','과즙 속 성분','감마 · 복숭아 향','떫은맛 성분'],
+profiles=[[0,1,3],[0,1,2,4],[5,6,9,12],[5,7,10,13],[5,8,11,14]],pools=[[0,1],[2,3,4]],cards=[[1,0,2,4,3],[6,7,8,10,11,9,14,12,13,5]];
+let mix=[],historyMix=[];
+const overlap=(i,m)=>profiles[i].filter(x=>m.includes(x)),describe=m=>m.map(x=>chem[x]).join(' · ');
+function leaders(m,j=a.length){
+ const pool=pools[j]||[],best=Math.max(...pool.map(i=>overlap(i,m).length));
+ return pool.filter(i=>overlap(i,m).length===best)
+}
+let hints=true;
+function cover(){
+ mode='cover';a=[];mix=[];historyMix=[];score=n=0;update();
+ document.body.classList.add('cover');
+ draw('',`<img class="certificate" src="cover.png" width="1570" height="1080" alt="떡 제조 ?급"><section class=intro><div class=hintbar><button id=withHint onclick="setHint(true)">힌트 있음</button><button id=noHint onclick="setHint(false)">힌트 없음</button></div><p id=modeInfo aria-live=polite></p><button class=launch onclick="menu();tone(740)">게임 시작</button></section>`);
+ setHint(hints,false)
+}
+function setHint(v,play=true){
+ hints=v;
+ $('withHint').setAttribute('aria-pressed',String(v));$('noHint').setAttribute('aria-pressed',String(!v));
+ $('modeInfo').textContent=v?'성분 설명과 재료별 점수를 보며 골라요.':'성분 설명만 보여요. 재료별 점수는 숨겨요.';
+ if(play)tone()
+}
+function menu(){document.body.classList.remove('cover');a=[];mix=[];historyMix=[];score=n=0;update();pick()}
+function startMode(v){hints=v;tone();pick()}
+const descriptions=['몸을 구성하는 영양소','물과 가열하면 걸쭉해져요','우유에 들어 있는 당','물에 섞고 흔들면 거품이 나요','우유의 지방','산뜻한 신맛','식물의 플라보노이드','은은한 단맛','식물의 폴리페놀','식물의 플라보노이드','신맛을 내는 유기산','식물에 있는 페놀산','식물의 플라보노이드','달콤한 과일 향','떫은맛을 내는 탄닌'];
+function pick(){
+ mode='pick';
+ const j=a.length;
+ if(j===2){confirmR();return}
+ const ready=mix.length>=3,top=leaders(mix),pool=pools[j];
+ const grid=cards[j].map(i=>{
+ const selected=mix.includes(i);
+ const help=hints?'<small>'+(j?(i===5?'공통 ':food[profiles.findIndex(p=>p.includes(i))]+' '):'')+hint[i]+'</small>':'<small>'+descriptions[i]+'</small>';
+ return '<button aria-pressed="'+selected+'" class="'+(selected?'selected':'')+'" onclick="choose('+i+')">'+chem[i]+help+'</button>'
+ }).join('');
+ const scores=hints?'<div class=scores>'+pool.map(i=>'<div class="match '+(ready&&top.includes(i)?'win':'')+'">'+icon[i]+' '+food[i]+'<br><strong>'+overlap(i,mix).length+'</strong>점</div>').join('')+'</div>':'';
+ const detail=hints?'<details><summary> 재료별 점수 기준 보기</summary>'+pool.map(i=>row(icon[i]+' '+food[i],describe(profiles[i].slice(j?1:0)))).join('')+'<p>'+(j?'사과산은 세 과일에 모두 1점씩 더해요. 나머지는 표시된 과일에만 1점을 줘요. 실제로는 다른 과일에도 들어 있을 수 있어요.':'단백질과 전분은 팥과 요거트 크림에 각각 1점씩 더해요. 게임에서는 요거트 가루의 변성전분도 전분으로 계산해요.')+'</p><p>게임용 점수표예요. 실제 성분과 함량은 품종과 가공법에 따라 달라져요.</p></details>':'';
+ draw(hints&&j?'표시된 과일에 1점씩 더해져!<br>공통 카드는 세 과일 모두 1점이야.':'성분의 특징을 읽고 골라 봐!<br>조합을 확정하면 결과가 나와.',`
+ <div class=options><span class=tag>${j?'2 / 2 · 과일':'1 / 2 · 기본 소'}</span>${j?'<span>'+(hints?'힌트 있음':'힌트 없음')+'</span>':'<div class=switcher><button aria-pressed="'+hints+'" onclick="startMode(true)">힌트 있음</button><button aria-pressed="'+(!hints)+'" onclick="startMode(false)">힌트 없음</button></div>'}</div>
+ ${j?'<div style="margin:7px"> '+icon[a[0]]+' '+food[a[0]]+' 선택 완료</div>':''}
+ <h2>성분을 3개 이상 골라 주세요</h2>
+ <p>선택한 성분을 다시 누르면 취소돼요.</p>
+ <div class="grid chem ${j?"fruit":""}">${grid}</div>${scores}
+ <div aria-live="polite"><button class=red onclick="resolveMix()" ${ready?'':'disabled'}>${ready?mix.length+'개로 조합 확정':mix.length+'개 선택 · '+(3-mix.length)+'개 더 필요'}</button></div>
+ ${j?btn('◀ 기본 소 다시 고르기','backMix()','clear'):''}<button class=clear onclick="mix=[];pick()">선택 지우기</button>
+ ${detail}`)
+}
+function choose(i){if(mode!=='pick'||!(cards[a.length]||[]).includes(i))return;if(mix.includes(i))mix=mix.filter(x=>x!==i);else mix.push(i);tone(mix.includes(i)?490+mix.length*40:320);pick()}
+function resolveMix(){
+ if(mode!=='pick'||mix.length<3)return;
+ mode='resolved';const top=leaders(mix);
+ if(top.length===1){addFood(top[0]);return}
+ draw('공동 1위가 나왔어!<br>원하는 재료를 하나 골라 줘.','<span class=tag>조합 결과</span><h2>'+overlap(top[0],mix).length+'점으로 동점!</h2><div class=choices>'+top.map(i=>btn(icon[i]+food[i],'addFood('+i+')')).join('')+'</div>'+btn('다시 선택','pick()'))
+}
+function addFood(i){if(mode!=='resolved'||mix.length<3||!leaders(mix).includes(i))return;a.push(i);historyMix.push(mix);mix=[];tone(820);pick()}
+function backMix(){if(a.length){a.pop();mix=historyMix.pop()}pick()}
+function mixSummary(){return '<div class=card>'+a.map((i,j)=>row(icon[i]+' '+food[i],describe(historyMix[j])+(hints?'<br><small>일치 · '+describe(overlap(i,historyMix[j]))+'</small>':''))).join('')+'</div>'}
+const row=(x,y)=>'<div class=row><span>'+x+'</span><b>'+y+'</b></div>',names=()=>a.map(i=>food[i]).join(' · '),recipe=()=>'<div class=card>'+row('기본 소',food[a[0]])+row('과일',food[a[1]])+'</div><details><summary>선택한 성분 보기</summary>'+mixSummary()+'</details>';
+function confirmR(){
+ mode='recipe';tone();
+ draw('<b>레시피 완성!</b><br>작업판 4개를 동시에 쓸 수 있어.', '<h2>'+names()+' 찹쌀떡</h2><div class=plating>'+layers(3)+'</div>'+recipe()+
+ '<div class=guide><b>시험 방법</b><p>① 모찌피 → '+food[a[0]]+' → '+food[a[1]]+' 순서로 작업판에 올려요. 아래에서 재료를 누르고 작업판을 누르세요.</p><p>② 수분 막대가 사라지기 전에 다음 재료를 올려요. 과일까지 올리면 작업판을 눌러 둥글리기를 시작하세요.</p><p>③ 작업판을 다시 누르면 그 순간의 등급과 점수가 확정돼요. 초록 구간이 A예요. 너무 일찍 멈추거나 늦으면 점수가 낮아져요.</p><div class=marks>'+markStrip(false)+'</div><p>실기 후 필기시험 9문항으로 최대 45점을 더할 수 있어요. 합산 점수로 급수를 정해요. 말랐거나 터진 떡과 미완성 떡은 0점이에요.</p></div><details><summary>급수 기준 보기</summary>'+rankTable(null)+'</details>'+btn('재료 수정','backMix()')+' '+btn('시험 시작','begin()','red'))
+}
+const thresholds=[200,150,100,50,0];
+function grade(total){return thresholds.findIndex(value=>total>=value)+1}
+function rankTable(total){
+return '<table class="grades"><caption>총점별 급수</caption>'+thresholds.map((value,i)=>{
+ const current=total!==null&&grade(total)===i+1;
+ const label=i===0?pts(value)+' 이상':value===0?pts(thresholds[i-1])+' 미만':pts(value)+' 이상 ~ '+pts(thresholds[i-1])+' 미만';
+ return '<tr class="'+(current?'current':'')+'"><th scope="row">'+(i+1)+'급'+(current?' · 나':'')+'</th><td>'+label+'</td></tr>'
+}).join('')+'</table>'
+}
+function update(){
+ const g=grade(score);
+ $('gradeLine').innerHTML='<b>현재 '+g+'급</b> · '+(g===1?'최고 급수 달성!':(g-1)+'급까지 '+pts(thresholds[g-2]-score));
+ $('points').textContent=' '+pts(score);$('count').textContent='완성 '+n+'개'}
+let pots=[],tool=0,parts=[],art=[],nextPaint=0;
+function say(t){$('talk').innerHTML=t}
+function begin(){
+ cancelAnimationFrame(frame);mode='play';score=n=bad=dried=0;counts.fill(0);update();tone(800);$('timer').hidden=false;
+ parts=['모찌피',...a.map(i=>food[i])];art=['<span class=foodart>'+picture(skin)+'</span>',...a.map(i=>icon[i])];
+ pots=Array.from({length:4},()=>({step:0,t:0,last:''}));
+ document.body.classList.add('open');
+ draw('재료를 선택하고 작업판을 눌러 줘!<br>파란 수분 막대가 사라지기 전에 다음 단계로!',
+ '<div class=stoves>'+pots.map((p,i)=>'<button class=stove id="st'+i+'" onclick="act('+i+')" ondragover="event.preventDefault()" ondrop="dropOn(event,'+i+')"></button>').join('')+'</div>'+
+ '<div class=tray>'+parts.map((name,i)=>'<button draggable="true" id="part'+i+'" ondragstart="dragPart(event,'+i+')" onclick="selectPart('+i+')">'+art[i]+''+(i+1)+'. '+name+'</button>').join('')+'</div>'+
+ '<p class=keys>재료 Q · W · E　｜　작업판 1 · 2 · 3 · 4</p>');
+ if(window.matchMedia && window.matchMedia('(pointer:coarse)').matches){parts.forEach((_,i)=>$('part'+i).draggable=false)}
+ selectPart(0);end=performance.now()+60000;nextPaint=0;loop();window.scrollTo(0,0)
+}
+function selectPart(i){
+ tool=i;parts.forEach((x,j)=>$('part'+j).setAttribute('aria-pressed',String(i===j)));tone(450+i*100)
+}
+function dragPart(e,i){e.dataTransfer.setData('text/plain','mochi'+i);e.dataTransfer.effectAllowed='copy';selectPart(i)}
+function dropOn(e,i){e.preventDefault();const data=e.dataTransfer.getData('text/plain');if(/^mochi[0-2]$/.test(data))act(i,Number(data[5]))}
+const deadlines={1:4000,2:3000,5:2000};
+let dried=0;
+const letters=['A','B','C','D','E'],values=[10,7,5,3,1],counts=[0,0,0,0,0];
+function markAt(ms){return ms<1800?4:ms<3300?3:ms<4100?2:ms<4500?1:ms<4800?0:ms<5200?1:ms<5600?2:ms<5800?3:4}
+function markStrip(results){return letters.map((l,i)=>'<div><b>'+l+'</b>'+(results?'<small>'+counts[i]+'개</small>':'')+pts(values[i]*(results?counts[i]:1))+'</div>').join('')}
+function advance(p,now){
+ const limit=deadlines[p.step];
+ if(limit){
+   const left=limit-(now-p.t);
+   if(left<=0){p.step=6;dried++;tone(160);say('재료가 말랐어! 작업판을 눌러 비워 줘.')}
+   else if(left<=1000&&!p.warn){p.warn=true;tone(350)}
+ }else if(p.step===3&&now-p.t>=6000){p.step=4;bad++;tone(160);say('피가 터졌어! 작업판을 눌러 비워 줘.')}
+}
+function dryingArt(depth,r){
+ const cracks='<g stroke="#86522e" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="'+Math.max(0,(r-.3)/.7)+'"><path d="M14 35L26 41L23 49L36 53M86 103L80 91L87 85L78 78M106 27L92 35L93 43L85 48M32 102L39 93L36 88L44 81"/><path d="M34 11L42 24L38 32M25 42L30 34M86 85L98 84"/></g>';
+ return layers(depth).replace('viewBox=', 'style="filter:saturate('+(1-.77*r)+') brightness('+(1-.18*r)+');transform:scale('+(1-.13*r)+')" viewBox=').replace('</svg>',cracks+'</svg>')
+}
+function paint(i,now){
+ const p=pots[i],dt=now-p.t,limit=deadlines[p.step],el=$('st'+i);
+ if(limit||p.step===6){
+  const left=limit?Math.max(0,limit-dt):0,ratio=limit?1-left/limit:1;
+  const id='d'+p.step+'-'+Math.ceil(left/100);
+  if(p.last===id)return;
+  p.last=id;
+  const label=p.step===6?'말랐어요 · 비우기':p.step===5?'둥글리기 시작':parts[p.step]+' 올리기';
+  el.className='stove drying '+(!limit?'ruined':left<=1000?'urgent':'');
+  el.innerHTML='<span class=num>'+(i+1)+'</span><span class=clocklet>'+(!limit?'건조':left<=1000?'서둘러!':Math.ceil((1-ratio)*100)+'%')+'</span><div class=mat>'+dryingArt(p.depth,ratio)+'</div><div class=rail><div class=wet style="width:'+((1-ratio)*100)+'%"></div></div><div class=caption>'+label+'</div>';
+  return
+ }
+ let status='',label='',inside='',pct=0;
+ if(p.step===0){label='모찌피 올리기';inside=layers(0)}
+ else if(p.step===4){status='burnt';label='터졌어요 · 비우기';inside=layers(7)}
+ else{
+ status=dt<4500?'heating':dt<4800?'perfect':'late';
+ const mark=markAt(dt);label=letters[mark]+' · '+pts(values[mark]);
+ pct=Math.min(100,dt/60);inside=layers(dt<1800?3:dt<3300?4:dt<4500?6:5)
+ }
+ const id=p.step+status+label+(p.step===3?(dt<1800?'flat':dt<3300?'fold':'ball'):'');
+ if(p.last!==id){
+  if(status==='perfect')tone(900);
+  p.last=id;el.className='stove '+status;
+  el.innerHTML='<span class=num>'+(i+1)+'</span><div class=mat>'+inside+'</div><div class=rail><i id="mark'+i+'"></i></div><div class=caption>'+label+'</div>'
+ }
+ if(p.step===3)$('mark'+i).style.left=pct+'%'
+}
+function act(i,drag){
+ if(mode!=='play')return;
+ const now=performance.now();if(now>=end){finish();return}
+ const p=pots[i],before=p.step;advance(p,now);if(before!==p.step){paint(i,now);return}
+ if(p.step<3){
+  if((drag===undefined?tool:drag)!==p.step){say((i+1)+'번 작업판에는 <b>'+parts[p.step]+'</b>부터 넣어 줘!');tone(220);return}
+  p.depth=p.step+1;p.step=p.depth===3?5:p.depth;p.warn=false;p.t=now;tone(410+p.depth*90);
+  say((i+1)+'번 작업판<br>'+(p.step===5?'작업판을 눌러 둥글리기를 시작해 줘!':parts[p.step]+' 올리기!'))
+ }else if(drag!==undefined){say('이미 다 채운 작업판이야. 다른 곳에 넣어 줘!');paint(i,now);return}
+ else if(p.step===5){p.step=3;p.t=now;tone(810);say('둥글리기 시작!<br>초록 구간을 노려 봐!')}
+ else if(p.step===4||p.step===6){p.step=0;say('작업판을 비웠어. 다시 모찌피부터 시작해 봐!');tone(300)}
+ else{
+  const dt=now-p.t;
+  const mark=markAt(dt),gain=values[mark];
+  counts[mark]++;n++;score+=gain;p.step=0;update();tone(mark===0?1100:680);
+  say('<b>'+letters[mark]+' · +'+pts(gain)+'</b><br>'+(i+1)+'번 작업판을 다시 쓸 수 있어.')
+
+ }
+ paint(i,now)
+}
+function loop(){
+ if(mode!=='play')return;const now=performance.now();
+ if(now>=end){finish();return}
+ if(now>=nextPaint){
+  nextPaint=now+32;const t=(end-now)/1000;$('sec').textContent=Math.ceil(t);$('bar').value=t;
+  pots.forEach((p,i)=>{advance(p,now);paint(i,now)})
+ }
+ frame=requestAnimationFrame(loop)
+}
+const subjects=['통합과학','정보','공통수학'];
+const bank=[
+ [
+  "길이 0.035 m를 mm로 바꾸면?",
+  "35",
+  "0.35",
+  "3.5",
+  "350",
+  "3500",
+  "1 m는 1000 mm이므로 0.035에 1000을 곱한다."
+ ],
+ [
+  "질량 54 g, 부피 20 cm³인 물체의 밀도(g/cm³)는?",
+  "2.7",
+  "0.27",
+  "1.7",
+  "27",
+  "34",
+  "밀도는 질량을 부피로 나눈 값이므로 54÷20=2.7이다."
+ ],
+ [
+  "빛이 진공에서 1년 동안 이동한 거리를 뜻하는 단위는?",
+  "광년",
+  "초",
+  "헤르츠",
+  "뉴턴",
+  "줄",
+  "광년은 빛의 이동 거리를 나타내는 길이 단위다."
+ ],
+ [
+  "주계열성인 태양의 중심에서 에너지를 내는 주된 반응은?",
+  "수소 핵융합",
+  "우라늄 핵분열",
+  "탄소의 연소",
+  "산소의 응결",
+  "철의 산화",
+  "수소 원자핵들이 융합해 헬륨 원자핵이 되는 과정에서 에너지가 나온다."
+ ],
+ [
+  "기체 원소의 종류를 방출 스펙트럼으로 구별할 때 핵심 단서는?",
+  "밝은 선들의 파장 조합",
+  "관측 시각",
+  "기체의 부피만",
+  "관측자의 질량",
+  "용기의 크기만",
+  "원소마다 전자의 에너지 준위가 달라 고유한 파장에 선이 나타난다."
+ ],
+ [
+  "원자 번호가 11인 중성 원자의 전자 수는?",
+  "11",
+  "5",
+  "10",
+  "12",
+  "22",
+  "중성 원자의 전자 수는 양성자 수인 원자 번호와 같다."
+ ],
+ [
+  "양성자 8개, 중성자 10개인 원자핵의 질량수는?",
+  "18",
+  "2",
+  "8",
+  "10",
+  "80",
+  "질량수는 양성자 수와 중성자 수의 합이다."
+ ],
+ [
+  "중성 마그네슘 원자가 전자 2개를 잃으면?",
+  "Mg²⁺",
+  "Mg⁺",
+  "Mg²⁻",
+  "Mg⁻",
+  "Mg",
+  "음전하 두 개를 잃어 전하가 +2가 된다."
+ ],
+ [
+  "염화 나트륨 결정에서 양이온과 음이온 사이의 주된 결합은?",
+  "이온 결합",
+  "금속 결합",
+  "수소 결합",
+  "펩타이드 결합",
+  "무극성 공유 결합",
+  "반대 전하를 띤 이온 사이의 정전기적 인력으로 결합한다."
+ ],
+ [
+  "물 분자 하나에서 산소와 수소 원자 사이의 결합은?",
+  "공유 결합",
+  "이온 결합",
+  "금속 결합",
+  "펩타이드 결합",
+  "수소 결합",
+  "분자 안의 O와 H는 전자쌍을 공유한다. 물 분자 사이에는 수소 결합이 가능하다."
+ ],
+ [
+  "주기율표에서 나트륨과 같은 1족 원소는?",
+  "칼륨",
+  "칼슘",
+  "탄소",
+  "산소",
+  "네온",
+  "리튬, 나트륨, 칼륨은 모두 1족이다."
+ ],
+ [
+  "규산염 사면체 한 개의 중심 원자는?",
+  "규소",
+  "산소",
+  "철",
+  "수소",
+  "탄소",
+  "중심의 규소 원자 하나를 산소 원자 네 개가 둘러싼다."
+ ],
+ [
+  "정지 상태에서 자유 낙하한 물체의 3초 후 속력(m/s)은? 공기 저항은 없고 중력 가속도는 10 m/s²이다.",
+  "30",
+  "10",
+  "15",
+  "45",
+  "90",
+  "속력은 중력 가속도와 시간의 곱인 10×3이다."
+ ],
+ [
+  "수평으로 던진 공이 공중에서 일정하게 유지하는 값은? 공기 저항은 무시하고 중력은 연직 아래로 일정하다.",
+  "수평 방향 속도",
+  "연직 방향 속도",
+  "높이",
+  "속력",
+  "중력 퍼텐셜 에너지",
+  "수평 방향으로 힘이 작용하지 않아 수평 속도가 일정하다."
+ ],
+ [
+  "달리던 버스가 급정거하면 승객의 몸이 앞으로 쏠리는 주된 이유는?",
+  "관성",
+  "부력",
+  "굴절",
+  "전자기 유도",
+  "열팽창",
+  "몸이 기존 운동 상태를 유지하려 하기 때문이다."
+ ],
+ [
+  "질량 3 kg인 물체가 동쪽으로 4 m/s로 움직인다. 운동량의 크기(kg·m/s)는?",
+  "12",
+  "1",
+  "4",
+  "7",
+  "24",
+  "운동량의 크기는 질량과 속력의 곱이다."
+ ],
+ [
+  "같은 운동량 변화가 일어나는 충돌에서 충돌 시간을 3배로 늘리면 평균 알짜힘의 크기는 몇 배가 되는가?",
+  "1/3배",
+  "1/9배",
+  "1배",
+  "3배",
+  "9배",
+  "평균 알짜힘의 크기는 운동량 변화량의 크기를 충돌 시간으로 나눈 값이다."
+ ],
+ [
+  "질량이 일정한 물체의 속력이 2배가 되면 운동 에너지는 몇 배가 되는가?",
+  "4배",
+  "1/2배",
+  "1배",
+  "2배",
+  "8배",
+  "운동 에너지는 속력의 제곱에 비례한다."
+ ],
+ [
+  "해령에서 판이 서로 멀어지며 새 해양 지각이 생기는 경계는?",
+  "발산형 경계",
+  "수렴형 경계",
+  "보존형 경계",
+  "섭입대",
+  "대륙 충돌대",
+  "해령에서는 판이 갈라지고 마그마가 굳어 새 해양 지각이 된다."
+ ],
+ [
+  "지구 대기에서 오존층이 주로 분포하는 층은?",
+  "성층권",
+  "대류권",
+  "중간권",
+  "열권",
+  "외기권",
+  "성층권의 오존은 태양 자외선의 일부를 흡수한다."
+ ],
+ [
+  "바닷물이 증발해 수증기가 될 때 물이 이동하는 지구 시스템 영역은?",
+  "수권 → 기권",
+  "기권 → 수권",
+  "지권 → 수권",
+  "생물권 → 지권",
+  "기권 → 생물권",
+  "바닷물은 수권에, 대기 중 수증기는 기권에 속한다."
+ ],
+ [
+  "단백질을 구성하는 기본 단위는?",
+  "아미노산",
+  "포도당",
+  "뉴클레오타이드",
+  "지방산",
+  "글리세롤",
+  "아미노산이 펩타이드 결합으로 연결되어 단백질을 이룬다."
+ ],
+ [
+  "이중 가닥 DNA에서 아데닌과 상보적으로 결합하는 염기는?",
+  "타이민",
+  "유라실",
+  "구아닌",
+  "사이토신",
+  "아데닌",
+  "DNA의 염기쌍은 A와 T, G와 C이다."
+ ],
+ [
+  "식물 세포에서 광합성이 일어나는 세포 소기관은?",
+  "엽록체",
+  "핵",
+  "리보솜",
+  "골지체",
+  "미토콘드리아",
+  "엽록체에서 빛에너지를 이용해 유기물을 합성한다."
+ ],
+ [
+  "세포 내부와 외부를 구분하고 물질의 출입을 선택적으로 조절하는 구조는?",
+  "세포막",
+  "핵소체",
+  "염색체",
+  "중심체",
+  "리보솜",
+  "세포막은 선택적 투과성을 가진다."
+ ],
+ [
+  "먹이 사슬이 풀 → 토끼 → 여우일 때 1차 소비자는?",
+  "토끼",
+  "풀",
+  "여우",
+  "풀과 토끼",
+  "토끼와 여우",
+  "생산자인 풀을 직접 먹는 토끼가 1차 소비자다."
+ ],
+ [
+  "다음 중 전자를 잃는 변화의 명칭은?",
+  "산화",
+  "환원",
+  "응고",
+  "승화",
+  "응축",
+  "산화는 전자를 잃는 변화이고 환원은 전자를 얻는 변화다."
+ ],
+ [
+  "묽은 염산과 수산화 나트륨 수용액의 중화 반응에서 물을 만드는 두 이온은?",
+  "H⁺와 OH⁻",
+  "Na⁺와 Cl⁻",
+  "H⁺와 Cl⁻",
+  "Na⁺와 OH⁻",
+  "Na⁺와 H⁺",
+  "H⁺와 OH⁻가 1 대 1로 반응하여 물을 만든다."
+ ],
+ [
+  "태양 전지에서 주로 일어나는 에너지 전환은?",
+  "빛 → 전기",
+  "전기 → 빛",
+  "화학 → 열",
+  "운동 → 위치",
+  "열 → 운동",
+  "태양 전지는 빛에너지를 직접 전기 에너지로 전환한다."
+ ],
+ [
+  "전기 에너지 500 J를 공급받아 유용한 에너지 150 J를 내는 장치의 효율은?",
+  "30%",
+  "15%",
+  "35%",
+  "50%",
+  "70%",
+  "150÷500×100=30이므로 효율은 30%이다."
+ ],
+ [
+  "이진수 10110을 십진수로 나타내면?",
+  "22",
+  "18",
+  "20",
+  "24",
+  "26",
+  "16+4+2=22이다."
+ ],
+ [
+  "십진수 13을 이진수로 나타내면?",
+  "1101",
+  "1011",
+  "1110",
+  "1001",
+  "1111",
+  "13=8+4+1이므로 1101이다."
+ ],
+ [
+  "서로 다른 5비트 문자열의 개수는?",
+  "32",
+  "5",
+  "10",
+  "16",
+  "25",
+  "각 자리마다 두 가지 선택이 있어 2⁵=32이다."
+ ],
+ [
+  "한 기호당 같은 수의 비트를 쓴다. 서로 다른 기호 17개를 구분할 최소 비트 수는?",
+  "5",
+  "3",
+  "4",
+  "8",
+  "17",
+  "4비트로는 16개, 5비트로는 32개까지 표현한다."
+ ],
+ [
+  "1바이트를 8비트로 할 때 48비트는 몇 바이트인가?",
+  "6",
+  "3",
+  "4",
+  "8",
+  "12",
+  "48을 8로 나누면 6이다."
+ ],
+ [
+  "가로 20, 세로 10픽셀인 그림에서 픽셀당 3바이트를 쓴다. 압축과 부가 정보를 제외한 크기는?",
+  "600바이트",
+  "30바이트",
+  "60바이트",
+  "200바이트",
+  "4800바이트",
+  "전체 픽셀 수 200에 3바이트를 곱한다."
+ ],
+ [
+  "RGB 각 성분의 범위가 0~255일 때 순수한 초록색은?",
+  "RGB(0,255,0)",
+  "RGB(255,0,0)",
+  "RGB(0,0,255)",
+  "RGB(255,255,0)",
+  "RGB(0,0,0)",
+  "순서가 빨강, 초록, 파랑이므로 가운데 값만 최대로 둔다."
+ ],
+ [
+  "초당 8000회씩 3초간 소리를 표본화하면 한 채널에서 얻는 표본 수는?",
+  "24000",
+  "8000",
+  "16000",
+  "32000",
+  "64000",
+  "초당 표본 수와 시간을 곱한다."
+ ],
+ [
+  "원본 데이터가 복원 후 비트 단위까지 동일해야 할 때 적합한 방식은?",
+  "무손실 압축",
+  "손실 압축",
+  "해상도 낮추기",
+  "색상 수 줄이기",
+  "표본 일부 삭제",
+  "무손실 압축은 원본 데이터를 정확하게 복원할 수 있다."
+ ],
+ [
+  "네트워크에서 장치들이 데이터를 주고받기 위해 따르는 통신 규약은?",
+  "프로토콜",
+  "픽셀",
+  "컴파일러",
+  "배열",
+  "해상도",
+  "프로토콜은 통신 절차와 데이터 형식 등을 정한 규칙이다."
+ ],
+ [
+  "서로 다른 IP 네트워크 사이에서 패킷의 전달 경로를 선택하는 장치는?",
+  "라우터",
+  "모니터",
+  "키보드",
+  "스피커",
+  "스캐너",
+  "라우터는 목적지 IP 주소와 라우팅 정보를 이용해 패킷을 전달한다."
+ ],
+ [
+  "일반적인 컴퓨터에서 전원을 끄면 저장된 작업 내용이 사라지는 휘발성 메모리는?",
+  "DRAM",
+  "SSD",
+  "하드 디스크",
+  "USB 플래시 메모리",
+  "DVD",
+  "DRAM은 데이터 유지에 전원이 필요하다."
+ ],
+ [
+  "문제 해결에 필요한 핵심 요소만 남기고 불필요한 세부 사항을 생략하는 과정은?",
+  "추상화",
+  "복호화",
+  "표본화",
+  "출력",
+  "컴파일",
+  "추상화는 문제의 핵심에 집중하도록 세부 사항을 단순화한다."
+ ],
+ [
+  "스택에 A, B, C 순으로 넣은 뒤 한 개를 꺼내면?",
+  "C",
+  "A",
+  "B",
+  "A와 B",
+  "아무것도 나오지 않는다",
+  "스택은 가장 나중에 넣은 항목부터 꺼낸다."
+ ],
+ [
+  "빈 큐에 A, B, C 순으로 넣고 한 개를 꺼낸 뒤 D를 넣었다. 다음에 꺼낼 항목은?",
+  "B",
+  "A",
+  "C",
+  "D",
+  "큐가 비어 있다",
+  "먼저 들어간 A가 빠진 뒤 B가 맨 앞에 남는다."
+ ],
+ [
+  "오름차순 배열 [2, 4, 6, 8, 10, 12, 14]에서 이진 탐색으로 12를 찾을 때 처음 비교하는 중앙값은?",
+  "8",
+  "2",
+  "6",
+  "10",
+  "12",
+  "원소가 7개이므로 처음에는 네 번째 값 8과 비교한다."
+ ],
+ [
+  "[4, 1, 7, 2, 9]의 앞에서부터 순차 탐색으로 2를 찾을 때 값 비교 횟수는?",
+  "4",
+  "1",
+  "2",
+  "3",
+  "5",
+  "4, 1, 7, 2 순서로 비교하고 멈춘다."
+ ],
+ [
+  "[5, 2, 4, 1]에서 최솟값을 찾아 맨 앞과 한 번 교환한 결과는?",
+  "[1, 2, 4, 5]",
+  "[1, 5, 2, 4]",
+  "[2, 5, 4, 1]",
+  "[5, 2, 1, 4]",
+  "[1, 4, 2, 5]",
+  "최솟값 1과 첫 값 5만 자리를 바꾼다."
+ ],
+ [
+  "파이썬에서 17 // 5의 값은?",
+  "3",
+  "2",
+  "3.4",
+  "4",
+  "5",
+  "양의 정수에서 //는 나눗셈의 정수 몫을 구한다."
+ ],
+ [
+  "파이썬에서 23 % 6의 값은?",
+  "5",
+  "1",
+  "2",
+  "3",
+  "4",
+  "23=6×3+5이므로 나머지는 5다."
+ ],
+ [
+  "파이썬에서 2 + 3 * 4 ** 2의 값은?",
+  "50",
+  "26",
+  "80",
+  "100",
+  "400",
+  "거듭제곱, 곱셈, 덧셈 순으로 계산해 2+3×16=50이다."
+ ],
+ [
+  "파이썬에서 list(range(2, 10, 3))의 결과는?",
+  "[2, 5, 8]",
+  "[2, 5, 8, 11]",
+  "[2, 3, 4]",
+  "[3, 6, 9]",
+  "[2, 6, 10]",
+  "2부터 3씩 증가하고 10 미만인 값만 포함한다."
+ ],
+ [
+  "파이썬에서 a = [3, 6, 9, 12]일 때 a[-2]의 값은?",
+  "9",
+  "3",
+  "6",
+  "12",
+  "오류 발생",
+  "인덱스 -2는 끝에서 두 번째 원소를 가리킨다."
+ ],
+ [
+  "파이썬 문자열 'MOCHI'에 슬라이싱 [1:4]를 적용한 결과는?",
+  "OCH",
+  "MOC",
+  "OCHI",
+  "CHI",
+  "MOCH",
+  "인덱스 1, 2, 3의 글자만 가져온다."
+ ],
+ [
+  "파이썬에서 x = 7일 때 참인 식은?",
+  "x > 5 and x < 9",
+  "x == 5",
+  "x < 3 or x > 10",
+  "not (x == 7)",
+  "x % 2 == 0",
+  "7은 5보다 크고 9보다 작아 두 조건을 모두 만족한다."
+ ],
+ [
+  "x를 1로 두고 ‘x에 2를 곱한 뒤 1을 더해 x에 저장’을 3회 반복한 결과는?",
+  "15",
+  "7",
+  "8",
+  "13",
+  "16",
+  "x는 1에서 3, 7, 15로 변한다."
+ ],
+ [
+  "바깥 반복문이 4회, 매번 안쪽 반복문이 3회 실행된다. 안쪽에서 한 번씩 출력하면 총 출력 횟수는?",
+  "12",
+  "3",
+  "4",
+  "7",
+  "16",
+  "바깥 반복마다 3회 출력하므로 4×3=12이다."
+ ],
+ [
+  "정답이 표시된 고양이와 강아지 사진으로 두 종류를 구별하도록 학습한다. 학습 방식은?",
+  "지도 학습",
+  "비지도 학습",
+  "강화 학습",
+  "순차 탐색",
+  "데이터 압축",
+  "입력 사진과 정답 레이블을 함께 제공하므로 지도 학습이다."
+ ],
+ [
+  "정답 레이블 없이 비슷한 특성의 데이터를 여러 집단으로 묶는 작업은?",
+  "군집화",
+  "이진 탐색",
+  "선형 회귀로 가격 예측",
+  "지도 학습 분류",
+  "문자 인코딩",
+  "군집화는 데이터 간 유사성을 이용해 집단을 만든다."
+ ],
+ [
+  "분류 모델이 시험 데이터 80개 중 68개를 맞혔다. 정확도는?",
+  "85%",
+  "68%",
+  "75%",
+  "80%",
+  "90%",
+  "정확도는 68÷80×100=85%이다."
+ ],
+ [
+  "(2x+3)(x−4)를 전개했을 때 x의 계수는?",
+  "−5",
+  "−8",
+  "−3",
+  "5",
+  "11",
+  "일차항은 −8x+3x=−5x이다."
+ ],
+ [
+  "다항식 x³−2x+5를 x−2로 나눈 나머지는?",
+  "9",
+  "3",
+  "5",
+  "7",
+  "13",
+  "나머지정리에 따라 2³−2×2+5=9이다."
+ ],
+ [
+  "다항식 x²+kx−12가 x−3으로 나누어떨어질 때 k는?",
+  "1",
+  "−3",
+  "−1",
+  "2",
+  "3",
+  "x=3을 대입하면 9+3k−12=0이므로 k=1이다."
+ ],
+ [
+  "x²−7x+12를 인수분해한 것은?",
+  "(x−3)(x−4)",
+  "(x+3)(x+4)",
+  "(x−2)(x−6)",
+  "(x+3)(x−4)",
+  "(x−1)(x−12)",
+  "합이 −7이고 곱이 12인 두 수는 −3과 −4다."
+ ],
+ [
+  "x+y=5, xy=3일 때 x²+y²의 값은?",
+  "19",
+  "13",
+  "16",
+  "22",
+  "25",
+  "(x+y)²−2xy=25−6=19이다."
+ ],
+ [
+  "허수 단위 i에 대하여 i²³의 값은?",
+  "−i",
+  "i",
+  "1",
+  "−1",
+  "0",
+  "i의 거듭제곱은 4번마다 반복된다. 23을 4로 나눈 나머지는 3이다."
+ ],
+ [
+  "허수 단위 i에 대하여 (2+i)(2−i)의 값은?",
+  "5",
+  "3",
+  "4",
+  "4+i",
+  "4−i",
+  "4−i²=4+1=5이다."
+ ],
+ [
+  "이차방정식 2x²−6x+1=0의 두 근의 합은?",
+  "3",
+  "−6",
+  "−3",
+  "1/2",
+  "6",
+  "두 근의 합은 −b/a=6/2=3이다."
+ ],
+ [
+  "이차방정식 3x²+x−6=0의 두 근의 곱은?",
+  "−2",
+  "−6",
+  "−1/3",
+  "2",
+  "6",
+  "두 근의 곱은 상수항을 최고차항의 계수로 나눈 −6/3이다."
+ ],
+ [
+  "이차방정식 x²−6x+k=0이 중근을 가질 때 k는?",
+  "9",
+  "−9",
+  "3",
+  "6",
+  "12",
+  "판별식 36−4k가 0이므로 k=9이다."
+ ],
+ [
+  "실수 x에 대해 y=x²−4x+7의 최솟값은?",
+  "3",
+  "−4",
+  "−2",
+  "2",
+  "7",
+  "y=(x−2)²+3이므로 x=2에서 최솟값 3을 갖는다."
+ ],
+ [
+  "−1≤x≤2에서 y=−(x−3)²+5의 최댓값은?",
+  "4",
+  "−11",
+  "0",
+  "3",
+  "5",
+  "구간 안에서 3에 가장 가까운 x=2를 대입하면 4이다."
+ ],
+ [
+  "이차부등식 x²−5x+6 < 0의 해는?",
+  "2 < x < 3",
+  "x < 2 또는 x > 3",
+  "2 ≤ x ≤ 3",
+  "x ≤ 2 또는 x ≥ 3",
+  "x > 2",
+  "인수분해하면 (x−2)(x−3)이고 두 근 사이에서 음수다."
+ ],
+ [
+  "부등식 −3x+4 ≥ 10의 해는?",
+  "x ≤ −2",
+  "x ≥ −2",
+  "x ≤ 2",
+  "x ≥ 2",
+  "x < −2",
+  "−3x ≥ 6에서 음수로 나누면 부등호가 바뀐다."
+ ],
+ [
+  "방정식 x³−4x=0의 서로 다른 실근의 개수는?",
+  "3",
+  "0",
+  "1",
+  "2",
+  "4",
+  "x(x−2)(x+2)=0의 근은 −2, 0, 2이다."
+ ],
+ [
+  "서로 다른 5명 중 회장 1명과 부회장 1명을 겸임 없이 뽑는 경우의 수는?",
+  "20",
+  "5",
+  "10",
+  "15",
+  "25",
+  "회장 5가지와 부회장 4가지를 곱한다."
+ ],
+ [
+  "서로 다른 6명 중 역할 구분 없이 대표 2명을 뽑는 경우의 수는?",
+  "15",
+  "6",
+  "12",
+  "24",
+  "30",
+  "순서를 구분하지 않아 6×5÷2=15이다."
+ ],
+ [
+  "숫자 0, 1, 2, 3 중 서로 다른 세 개로 만들 수 있는 세 자리 자연수의 개수는?",
+  "18",
+  "9",
+  "12",
+  "16",
+  "24",
+  "백의 자리 3가지, 십의 자리 3가지, 일의 자리 2가지다."
+ ],
+ [
+  "2행 3열 행렬 A와 3행 4열 행렬 B의 곱 AB의 크기는?",
+  "2행 4열",
+  "2행 3열",
+  "3행 3열",
+  "3행 4열",
+  "4행 2열",
+  "곱의 행 수는 A의 행 수이고 열 수는 B의 열 수다."
+ ],
+ [
+  "행렬 A의 첫째 행이 (2, −1)이고 행렬 B의 둘째 열이 (3, 4)이다. AB의 1행 2열 성분은?",
+  "2",
+  "−2",
+  "1",
+  "6",
+  "10",
+  "첫째 행과 둘째 열의 대응 성분을 곱해 더하면 2×3−1×4=2이다."
+ ],
+ [
+  "두 점 (−1, 2), (3, 5) 사이의 거리는?",
+  "5",
+  "3",
+  "4",
+  "7",
+  "25",
+  "두 좌표의 차가 4와 3이므로 거리는 √(16+9)=5이다."
+ ],
+ [
+  "두 점 (−2, 5), (6, −1)을 잇는 선분의 중점은?",
+  "(2, 2)",
+  "(4, 4)",
+  "(2, 3)",
+  "(−4, 3)",
+  "(4, 2)",
+  "각 좌표의 평균을 구하면 (2, 2)이다."
+ ],
+ [
+  "점 (2, 3)을 지나고 기울기가 −2인 직선의 y절편은?",
+  "7",
+  "−7",
+  "−1",
+  "1",
+  "5",
+  "y=−2x+b에 (2, 3)을 대입하면 3=−4+b이다."
+ ],
+ [
+  "원 (x−3)²+(y+2)²=16의 중심은?",
+  "(3, −2)",
+  "(−3, 2)",
+  "(3, 2)",
+  "(−3, −2)",
+  "(4, 4)",
+  "중심이 (a, b)인 원의 식은 (x−a)²+(y−b)²=r²이다."
+ ],
+ [
+  "점 (2, −5)를 직선 y=x에 대하여 대칭이동한 점은?",
+  "(−5, 2)",
+  "(5, −2)",
+  "(−2, 5)",
+  "(2, 5)",
+  "(−2, −5)",
+  "직선 y=x에 대하여 대칭이동하면 두 좌표가 서로 바뀐다."
+ ],
+ [
+  "집합 A, B의 원소 수가 각각 8, 7이고 교집합의 원소 수가 3이다. 합집합의 원소 수는?",
+  "12",
+  "3",
+  "9",
+  "15",
+  "18",
+  "중복된 교집합을 한 번 빼면 8+7−3=12이다."
+ ],
+ [
+  "원소가 4개인 집합의 진부분집합은 모두 몇 개인가?",
+  "15",
+  "4",
+  "8",
+  "14",
+  "16",
+  "전체 부분집합 2⁴개 중 자기 자신만 제외한다."
+ ],
+ [
+  "정수 n에 대한 명제 ‘n이 4의 배수이면 n은 짝수이다’의 대우는?",
+  "n이 홀수이면 n은 4의 배수가 아니다",
+  "n이 짝수이면 n은 4의 배수이다",
+  "n이 4의 배수가 아니면 n은 홀수이다",
+  "n이 홀수이면 n은 4의 배수이다",
+  "n이 4의 배수이면 n은 홀수이다",
+  "대우는 결론의 부정을 가정으로, 가정의 부정을 결론으로 삼는다."
+ ],
+ [
+  "f(x)=2x+1, g(x)=x²일 때 (g∘f)(2)의 값은?",
+  "25",
+  "5",
+  "8",
+  "9",
+  "16",
+  "f(2)=5를 먼저 구하고 g(5)=25를 계산한다."
+ ],
+ [
+  "실수 전체에서 정의된 함수 f(x)=3x−2에 대하여 역함숫값 f⁻¹(10)은?",
+  "4",
+  "2",
+  "3",
+  "8",
+  "28",
+  "3x−2=10을 풀면 x=4이다."
+ ]
+];
+let paper=[],answers=[],deadline=0,alarm,practical=0,bonus=0,expired=false;
+function shuffle(list){
+ const a=list.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function generate(){
+ return subjects.flatMap((subject,k)=>shuffle(bank.slice(30*k,30*k+30)).slice(0,3).map(([question,key,b,c,d,e,why])=>({subject,question,key,why,choices:shuffle([key,b,c,d,e])})))
+}
+const safe=str=>str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const numberAt=i=>'①②③④⑤'[i];
+function finish(){
+ if(mode!=='play')return;
+ pots.forEach(p=>advance(p,end));document.body.classList.remove('open');mode='ready';cancelAnimationFrame(frame);$('timer').hidden=true;tone(620);
+ practical=score;bonus=0;expired=false;paper=[];answers=[];
+ draw('<b>떡 제조 완료!</b><br>필기시험으로 점수를 더해 봐.','<span class=tag>실기 점수 '+pts(practical)+'</span><h2>추가 필기시험</h2><div class=card>'+subjects.map(x=>row(x,'3문항')).join('')+row('제한 시간','전체 3분')+row('보너스','한 문제 5점 · 최대 45점')+'</div><p>시작을 누르면 시간이 흘러요. 종료 시 자동 제출되며<br>오답과 미응답은 감점이 없어요.</p>'+btn('필기시험 시작','startQuiz()','red')+'<br>'+btn('실기 점수로 마치기','skipQuiz()','clear'));
+ window.scrollTo(0,0)
+}
+function askPaper(text,action,label){
+ const host=$('main');
+ host.insertAdjacentHTML('beforeend','<div class=askBox id=askBox role=dialog aria-modal=true aria-label="제출 확인"><section><p>'+text+'</p>'+btn('돌아가기','closeAsk()')+btn(label,action,'red')+'</section></div>');
+ $('askBox').querySelector('button').focus({preventScroll:true})
+}
+function closeAsk(){$('askBox').remove()}
+function skipQuiz(yes=false){if(mode!=='ready')return;if(yes)results();else askPaper('필기시험을 건너뛰고 실기 점수로 마칠까요?','skipQuiz(true)','실기로 마치기')}
+function startQuiz(){
+ if(mode!=='ready')return;
+ paper=generate();answers=Array(9).fill(-1);mode='exam';document.body.classList.add('exam');
+ const sections=subjects.map((sub,k)=>'<section class=subject id="sub'+k+'"><h2>'+sub+'</h2>'+paper.slice(3*k,3*k+3).map((q,i)=>{
+ const idx=3*k+i;
+ return '<fieldset id="q'+idx+'"><legend>'+(idx+1)+'. '+safe(q.question)+'</legend>'+q.choices.map((item,j)=>'<label><input type=radio name="ans'+idx+'" value="'+j+'" onchange="respond('+idx+','+j+')"><span>'+numberAt(j)+' '+safe(item)+'</span></label>').join('')+'</fieldset>'
+ }).join('')+'</section>').join('');
+ draw('', '<div class=examtop><div><b>추가 필기시험</b><span id=answerCount>0 / 9</span><time id=remaining>03:00</time><button type="button" class=send onclick="submitPaper()">답안 제출</button></div><nav>'+subjects.map((sub,k)=>btn(sub,'jumpTo('+k+')')).join('')+'</nav></div>'+sections+'<div class=turnin><p id=missing></p>'+btn('답안 제출','submitPaper()','red')+'</div>');
+ deadline=Date.now()+180000;window.scrollTo(0,0);showProgress();tickQuiz();alarm=setInterval(tickQuiz,150)
+}
+function jumpTo(index){$('sub'+index).scrollIntoView({block:'start'})}
+function showProgress(){
+ const blanks=answers.flatMap((v,i)=>v===-1?[i+1]:[]);
+ $('answerCount').textContent='응답 '+(9-blanks.length)+' / 9';
+ $('missing').textContent=blanks.length?'미응답 문항 '+blanks.join(', ')+'번':'모든 문항에 답했어요. 제출하면 바로 채점돼요.'
+}
+function tickQuiz(){
+ if(mode!=='exam')return;
+ const t=Math.ceil((deadline-Date.now())/1000);
+ if(t<=0){submitPaper();return}
+ $('remaining').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+ $('remaining').style.color=t<=30?'#ac2d1f':'#184e71'
+}
+function respond(i,j){
+ if(mode!=='exam')return;
+ if(Date.now()>=deadline){submitPaper();return}
+ answers[i]=j;showProgress()
+}
+function correct(i){return paper[i].choices[answers[i]]===paper[i].key}
+function submitPaper(yes=false){
+ if(mode!=='exam')return;
+ const blanks=answers.filter(x=>x===-1).length;
+ if(blanks&&!yes&&Date.now()<deadline){
+  askPaper('아직 답하지 않은 문제가 '+blanks+'개 있어요.<br>지금 제출하면 빈 문항은 0점이에요.','submitPaper(true)','그대로 제출');return
+ }
+ clearInterval(alarm);expired=Date.now()>=deadline;document.body.classList.remove('exam');
+ bonus=paper.reduce((sum,q,i)=>sum+(correct(i)?5:0),0);score=practical+bonus;results()
+}
+document.addEventListener('visibilitychange',tickQuiz);
+window.addEventListener('pageshow',tickQuiz);
+function report(){
+ if(!paper.length)return '<p>필기시험 건너뜀 · 실기 '+pts(practical)+'</p>';
+ return '<div class=card>'+row('실기',pts(practical))+row('필기 '+(expired?'자동 제출':'제출')+' · '+bonus/5+'/9 정답','+'+pts(bonus))+subjects.map((sub,k)=>row(sub,[0,1,2].filter(j=>correct(k*3+j)).length+' / 3')).join('')+'</div><details class=review><summary>내 답안 · 정답 · 해설 보기</summary>'+paper.map((q,i)=>{
+ const j=answers[i],a=q.choices.indexOf(q.key);
+ return '<section><b>'+q.subject+' '+(i+1)+'번 · '+(correct(i)?'정답':j<0?'미응답':'오답')+'</b><p>'+safe(q.question)+'</p>내 답 · '+(j<0?'미응답':numberAt(j)+' '+safe(q.choices[j]))+'<br>정답 · '+numberAt(a)+' '+safe(q.key)+'<p>'+safe(q.why)+'</p></section>'
+ }).join('')+'</details>'
+}
+function qrPath(){return 'qr/'+grade(score)+'-'+a[0]+'-'+a[1]+'.png'}
+function showQR(){const d=$('qrLarge');if(d.showModal)d.showModal();else window.open(qrPath(),'_blank')}
+function results(){mode='end';tone(320);let best=score;try{best=Math.max(score,+localStorage.mochiExamWithQuizV1||0);localStorage.mochiExamWithQuizV1=best}catch{}draw('<b>시험 종료!</b><br>찹쌀떡 '+n+'개를 완성했어!','<div class="awardBox"><img class="award" src="grade-'+grade(score)+'.png" alt="최종 '+grade(score)+'급 떡 제조 자격증" width="1570" height="1080"><button class="awardQR" aria-label="급수와 속재료 QR 확대" onclick="showQR()"><img alt="급수와 속재료 QR" src="'+qrPath()+'"></button></div><p class="qrcaption">QR을 누르면 크게 볼 수 있어요.</p><dialog id="qrLarge"><img alt="떡 제조 급수와 속재료 QR" src="'+qrPath()+'"><p>떡 제조 '+grade(score)+'급 · '+names()+'</p><button onclick="$(&quot;qrLarge&quot;).close()">닫기</button></dialog><h2>최종 점수</h2><strong>'+pts(score)+'</strong><p>최고 점수 '+pts(best)+'</p>'+report()+'<h3>실기 등급별 점수</h3><div class=marks>'+markStrip(true)+'</div>'+rankTable(score)+'<span class=tag>오늘의 레시피</span>'+recipe()+row('말라서 버린 떡',dried+'개')+row('피가 터진 떡',bad+'개')+row('미완성',pots.filter(p=>[1,2,3,5].includes(p.step)).length+'개')+'<br>'+btn('새 레시피','menu()')+' '+btn('같은 레시피로 재도전','begin()','red'));window.scrollTo(0,0)}
+document.addEventListener('keydown',e=>{if(mode!=='play'||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;let i=['KeyQ','KeyW','KeyE'].indexOf(e.code);if(i>=0)selectPart(i);else if(/^[1-4]$/.test(e.key))act(+e.key-1)});cover()
+</script></html>
